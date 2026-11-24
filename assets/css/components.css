@@ -1,0 +1,131 @@
+/* Reusable interactive component details */
+.glass {
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.glass:hover {
+    border-color: rgba(255, 255, 255, .9);
+}
+
+.search-form:focus-within {
+    border-color: rgba(132, 105, 211, .55);
+    box-shadow: 0 0 0 4px rgba(132, 105, 211, .09), var(--shadow);
+}
+
+.search-form input:focus {
+    outline: none;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible {
+    outline: 3px solid rgba(123, 95, 203, .45);
+    outline-offset: 3px;
+}
+
+.forecast-card, .search-form button, .unit-switch a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.error-message {
+    animation: appear .25s ease-out;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Extra interaction states */
+.forecast-card:active {
+    transform: translateY(-2px) scale(.985);
+}
+
+.unit-switch a {
+    transition: color .2s ease, background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.unit-switch a:hover {
+    transform: translateY(-1px);
+}
+
+.brand-icon {
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.brand:hover .brand-icon {
+    transform: rotate(-8deg) translateY(-2px);
+    box-shadow: 0 12px 25px rgba(112, 83, 194, .32);
+}
+
+.detail-row {
+    transition: padding .2s ease, color .2s ease;
+}
+
+.detail-row:hover {
+    padding-left: 5px;
+    color: #5d4b94;
+}
+
+.detail-row:hover .detail-emoji {
+    display: inline-block;
+    transform: scale(1.12);
+}
+
+.detail-emoji {
+    transition: transform .2s ease;
+}
+
+
+/* Neo Purple neon interaction details */
+.glass {
+    position: relative;
+    overflow: hidden;
+    transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+.glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(115deg, transparent 20%, rgba(211, 183, 255, .09) 45%, transparent 70%);
+    transform: translateX(-100%);
+    transition: opacity .25s ease;
+}
+.glass:hover::after {
+    opacity: 1;
+    animation: neoGlassSweep .9s ease;
+}
+@keyframes neoGlassSweep {
+    to { transform: translateX(100%); }
+}
+.search-form button {
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.search-form button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+.search-form button:active {
+    transform: translateY(0) scale(.98);
+}
+.forecast-card {
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.forecast-card:hover {
+    transform: translateY(-5px);
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
