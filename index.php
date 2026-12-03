@@ -35,6 +35,24 @@ try {
 $weatherInfo = $weather ? getWeatherInfo($weather['current']['weather_code']) : null;
 $daily = $weather['daily'] ?? [];
 $days = $daily['time'] ?? [];
+
+// Select the page atmosphere using the current Open-Meteo weather code.
+$weatherCode = $weather ? (int)$weather['current']['weather_code'] : -1;
+if ($weatherCode >= 95) {
+    $weatherTheme = 'storm';
+} elseif (($weatherCode >= 51 && $weatherCode <= 67) || ($weatherCode >= 80 && $weatherCode <= 82)) {
+    $weatherTheme = 'rainy';
+} elseif ($weatherCode >= 71 && $weatherCode <= 86) {
+    $weatherTheme = 'snowy';
+} elseif ($weatherCode === 45 || $weatherCode === 48) {
+    $weatherTheme = 'foggy';
+} elseif ($weatherCode === 2 || $weatherCode === 3) {
+    $weatherTheme = 'cloudy';
+} elseif ($weatherCode === 0 || $weatherCode === 1) {
+    $weatherTheme = 'sunny';
+} else {
+    $weatherTheme = 'default';
+}
 ?>
 
 <!DOCTYPE html>
@@ -51,7 +69,7 @@ $days = $daily['time'] ?? [];
     <link rel="stylesheet" href="assets/css/components.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
-<body>
+<body class="weather-theme-<?= htmlspecialchars($weatherTheme, ENT_QUOTES, 'UTF-8') ?>">
     <div class="background-orb orb-one"></div>
     <div class="background-orb orb-two"></div>
     <div class="background-orb orb-three"></div>
